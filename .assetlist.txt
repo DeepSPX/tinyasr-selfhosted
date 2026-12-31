@@ -1,0 +1,13 @@
+﻿D:\ai\TinyASR-SelfHosted\.assetlist.txt  0
+D:\ai\TinyASR-SelfHosted\LICENSE  11358
+D:\ai\TinyASR-SelfHosted\models\en-ru-uk.tzf.gz  33400935
+D:\ai\TinyASR-SelfHosted\models\fr-de.tzf.gz  32274593
+D:\ai\TinyASR-SelfHosted\models\silero_vad.onnx.gz  1936861
+D:\ai\TinyASR-SelfHosted\models\tinylid.bin.gz  3877996
+D:\ai\TinyASR-SelfHosted\models\zh.tzf.gz  37248428
+D:\ai\TinyASR-SelfHosted\web\index.html  55024
+D:\ai\TinyASR-SelfHosted\web\sw.js  927
+D:\ai\TinyASR-SelfHosted\web\tinyasr-mt-relaxed.wasm  935138
+D:\ai\TinyASR-SelfHosted\web\tinyasr-mt.wasm  940066
+D:\ai\TinyASR-SelfHosted\web\tinyasr-relaxed.wasm  881201
+D:\ai\TinyASR-SelfHosted\web\tinyasr.wasm  885977

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "en-ru-uk.tzf",
+    "name": "English, Russian, Ukrainian",
+    "langs": ["en", "ru", "uk"],
+    "mb": 33.4
+  },
+  {
+    "file": "fr-de.tzf",
+    "name": "French, German",
+    "langs": ["fr", "de"],
+    "mb": 32.3
+  },
+  {
+    "file": "zh.tzf",
+    "name": "Chinese Simplified / Traditional",
+    "langs": ["zh-Hans", "zh-Hant"],
+    "mb": 37.2
+  }
+]

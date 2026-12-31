@@ -1,0 +1,16 @@
+services:
+  tinyasr:
+    image: tinyasr-selfhosted:latest
+    build: .
+    container_name: tinyasr-selfhost
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${HOST_PORT:-8181}:80"
+    volumes:
+      - ./models:/usr/share/nginx/html/models:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

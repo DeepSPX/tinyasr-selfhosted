@@ -1,0 +1,14 @@
+# model binaries — downloaded via scripts/download-models.ps1, not committed
+models/*.gz
+models/*.tzf
+models/*.onnx
+models/*.bin
+models/*.tpar
+
+# keep the manifest in git
+!models/manifest.json
+
+# env / local artifacts
+.env
+*.tar
+*.log

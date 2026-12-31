@@ -1,0 +1,14 @@
+.git
+.github
+scripts
+docker-compose.yml
+.env
+.env.example
+*.tar
+*.md
+models/*.gz
+models/*.tzf
+models/*.onnx
+models/*.bin
+models/*.tpar
+!models/manifest.json
