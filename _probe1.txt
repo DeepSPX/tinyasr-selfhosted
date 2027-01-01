@@ -1,0 +1,39 @@
+﻿HTTP/1.1 302 Moved Temporarily
+Server: nginx/1.30.9
+Date: Fri, 01 Jan 2027 15:41:12 GMT
+Content-Type: text/html
+Content-Length: 145
+Connection: keep-alive
+Location: /web/
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+Cross-Origin-Resource-Policy: same-origin
+
+HTTP/1.1 200 OK
+Server: nginx/1.30.9
+Date: Fri, 01 Jan 2027 15:41:12 GMT
+Content-Type: application/octet-stream
+Content-Length: 55990
+Last-Modified: Fri, 01 Jan 2027 07:43:17 GMT
+Connection: keep-alive
+ETag: "6b375915-dab6"
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+Cross-Origin-Resource-Policy: same-origin
+Cache-Control: public, max-age=604800
+Accept-Ranges: bytes
+
+HTTP/1.1 200 OK
+Server: nginx/1.30.9
+Date: Fri, 01 Jan 2027 15:41:12 GMT
+Content-Type: application/octet-stream
+Content-Length: 55990
+Last-Modified: Fri, 01 Jan 2027 07:43:17 GMT
+Connection: keep-alive
+ETag: "6b375915-dab6"
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+Cross-Origin-Resource-Policy: same-origin
+Cache-Control: public, max-age=604800
+Accept-Ranges: bytes
+

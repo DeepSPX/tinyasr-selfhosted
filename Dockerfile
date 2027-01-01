@@ -1,6 +1,11 @@
 # TinyASR Self-Hosted — static web + Nginx only (no backend, no Rust/CUDA/GPU)
 FROM nginx:stable-alpine
 
+# Bake the PWA manifest MIME type into the stock mime.types
+# (nginx:stable-alpine ships without application/manifest+json; without it
+#  the browser "downloads" manifest.webmanifest instead of parsing it).
+RUN sed -i 's/^}$/    application\/manifest+json webmanifest;\n}/' /etc/nginx/mime.types
+
 # web assets (html, js, wasm) — served under /web/
 COPY web/ /usr/share/nginx/html/
 

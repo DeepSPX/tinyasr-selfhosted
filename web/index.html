@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tinyasr on device</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/favicon-48.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f6fde">
+<meta name="apple-mobile-web-app-title" content="tinyasr">
 <style>
 :root {
   --bg: #f6f6f4; --surface: #ffffff; --text: #1c1c1a; --muted: #6b6b66; --faint: #a3a39d; --line: #e4e3df;
@@ -37,11 +44,19 @@ label.file input { display: none; }
 .w.now { background: var(--hl); }
 .empty { color: var(--faint); font-size: 15px; }
 progress { width: 160px; height: 8px; vertical-align: middle; }
+#aboutbtn { font: inherit; font-size: 13px; line-height: 1; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 50%; width: 22px; height: 22px; padding: 0; cursor: pointer; vertical-align: middle; margin-left: 6px; }
+#aboutbtn:hover { color: var(--accent); border-color: var(--accent); }
+#aboutbox { position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, .45); display: none; align-items: center; justify-content: center; }
+#aboutbox.open { display: flex; }
+#aboutbox .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; max-width: 540px; margin: 16px; max-height: 80vh; overflow-y: auto; font-size: 14px; }
+#aboutbox h2 { font-size: 17px; margin: 0 0 10px; }
+#aboutbox h3 { font-size: 14px; margin: 14px 0 6px; }
+#aboutbox ul { margin: 0; padding-inline-start: 20px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>tinyasr on device</h1>
+  <h1>tinyasr on device <button id="aboutbtn" title="关于" aria-label="关于">？</button></h1>
   <div class="sub">Speech recognition running in this page (WebAssembly): no audio leaves the device.
     <a href="https://github.com/dkaraush/tinyasr">tinyasr</a></div>
   <div class="bar">
@@ -58,6 +73,20 @@ progress { width: 160px; height: 8px; vertical-align: middle; }
   <video id="player" controls></video>
   <div id="out"><span class="empty">Transcript appears here. Record, or drop an audio or video file on the page.</span></div>
 </main>
+
+<div id="aboutbox">
+  <div class="card" role="dialog" aria-modal="true" aria-label="关于">
+    <h2>TinyASR Self-Hosted</h2>
+    <p>基于 <a href="https://github.com/dkaraush/tinyasr">TinyASR</a>（Telegram 开源的 WebAssembly 语音识别引擎）官方 Live Demo 改造的<strong>完全自托管、完全离线</strong>的语音转文字 Web 应用。纯浏览器内推理，零云端 API，音频不离开设备。</p>
+    <p>作者：DeepSPX<br>日期：2027-01-01</p>
+    <h3>历史版本</h3>
+    <ul>
+      <li><strong>v1.1.0</strong>（2027-01-01）— 适配 PWA：网站图标（favicon / Apple Touch Icon / manifest）、离线缓存。</li>
+      <li><strong>v1.0.0</strong>（2027-01-01）— 初始版本：实时识别、文件转写、语言检测。</li>
+    </ul>
+    <p style="margin:14px 0 0"><button id="aboutclose">关闭</button></p>
+  </div>
+</div>
 
 <script id="threads-src" type="text/plain">
 // Each engine has its own memory and helpers: live recognition and language ID can run concurrently.
@@ -875,6 +904,13 @@ $("player").addEventListener("timeupdate", () => {
   document.querySelectorAll(".w.click").forEach(w => { w.classList.remove("now"); if (w.dataset.p === pl.dataset.p && +w.dataset.t <= t) cur = w; });
   if (cur) cur.classList.add("now");
 });
+
+// the "？" next to the title: project info and version history
+const aboutBox = $("aboutbox");
+$("aboutbtn").onclick = () => aboutBox.classList.add("open");
+$("aboutclose").onclick = () => aboutBox.classList.remove("open");
+aboutBox.onclick = ev => { if (ev.target === aboutBox) aboutBox.classList.remove("open"); };
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") aboutBox.classList.remove("open"); });
 
 // threads need the page cross-origin isolated (COOP / COEP headers), which a static host (GitHub Pages) can't send:
 // sw.js adds them to every response; the first visit reloads once it controls the page (once: if isolation still
