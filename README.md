@@ -45,10 +45,10 @@ Nginx (nginx:stable-alpine)
 
 ---
 
-## 快速开始（English Quick Start)
+## 快速开始
 
 ```bash
-git clone https://github.com/<you>/tinyasr-selfhosted.git
+git clone https://github.com/deepspx/tinyasr-selfhosted.git
 cd tinyasr-selfhosted
 powershell -ExecutionPolicy Bypass -File scripts/download-models.ps1   # or download manually
 docker compose up -d --build
@@ -79,7 +79,7 @@ docker compose up -d --build
 ## Linux 服务器部署教程
 
 ```bash
-git clone https://github.com/<you>/tinyasr-selfhosted.git
+git clone https://github.com/deepspx/tinyasr-selfhosted.git
 cd tinyasr-selfhosted
 cp .env.example .env          # 按需修改 BIND_ADDRESS / HOST_PORT
 # 下载模型到 models/（见下方“模型下载教程”）
