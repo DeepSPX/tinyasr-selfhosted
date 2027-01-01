@@ -8,7 +8,7 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 $modelsDir = Join-Path $repoRoot "models"
 if (-not (Test-Path $modelsDir)) { New-Item -ItemType Directory -Path $modelsDir | Out-Null }
 
-$base = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main"
+$base = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models"
 $files = @(
     "zh.tzf.gz",
     "en-ru-uk.tzf.gz",
