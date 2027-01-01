@@ -127,7 +127,7 @@ Caddy 自动签发/续期 Let's Encrypt 证书（NAS 需 80/443 可达，或改�
 - 一键脚本：`powershell -ExecutionPolicy Bypass -File scripts/download-models.ps1`
 - 手动下载（Linux）：
   ```bash
-  base=https://huggingface.co/TelegramMessenger/TinyASR/resolve/main
+  base=https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models
   for f in zh.tzf.gz en-ru-uk.tzf.gz fr-de.tzf.gz silero_vad.onnx.gz tinylid.bin.gz tinypar.tpar.gz; do
     curl -L "$base/$f" -o "models/$f"
   done
