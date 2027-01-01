@@ -65,7 +65,7 @@ docker compose up -d --build
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts/download-models.ps1
    ```
-   或从 https://huggingface.co/TelegramMessenger/TinyASR 手动下载 6 个 `.gz` 文件放入 `models/`。
+   或从 https://huggingface.co/TelegramMessenger/TinyASR 手动下载 7 个 `.gz` 文件放入 `models/`。
 4. 检查资源完整性：
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts/check-assets.ps1
@@ -122,13 +122,13 @@ Caddy 自动签发/续期 Let's Encrypt 证书（NAS 需 80/443 可达，或改�
 
 - 官方页面：https://huggingface.co/TelegramMessenger/TinyASR
 - 需要文件（保持 `.gz` 后缀放入 `models/`）：
-  - `zh.tzf.gz`、`en-ru-uk.tzf.gz`、`fr-de.tzf.gz`
+  - `zh.tzf.gz`、`en-ru-uk.tzf.gz`、`fr-de.tzf.gz`、`ja.tzf.gz`
   - `silero_vad.onnx.gz`、`tinylid.bin.gz`、`tinypar.tpar.gz`
 - 一键脚本：`powershell -ExecutionPolicy Bypass -File scripts/download-models.ps1`
 - 手动下载（Linux）：
   ```bash
   base=https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models
-  for f in zh.tzf.gz en-ru-uk.tzf.gz fr-de.tzf.gz silero_vad.onnx.gz tinylid.bin.gz tinypar.tpar.gz; do
+  for f in zh.tzf.gz en-ru-uk.tzf.gz fr-de.tzf.gz ja.tzf.gz silero_vad.onnx.gz tinylid.bin.gz tinypar.tpar.gz; do
     curl -L "$base/$f" -o "models/$f"
   done
   ```

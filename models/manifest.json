@@ -16,5 +16,11 @@
     "name": "Chinese Simplified / Traditional",
     "langs": ["zh-Hans", "zh-Hant"],
     "mb": 37.2
+  },
+  {
+    "file": "ja.tzf",
+    "name": "Japanese (Standard, Hiragana, Katakana)",
+    "langs": ["ja", "ja-Hira", "ja-Kana"],
+    "mb": 37.0
   }
 ]

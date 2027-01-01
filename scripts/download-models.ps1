@@ -13,6 +13,7 @@ $files = @(
     "zh.tzf.gz",
     "en-ru-uk.tzf.gz",
     "fr-de.tzf.gz",
+    "ja.tzf.gz",
     "silero_vad.onnx.gz",
     "tinylid.bin.gz",
     "tinypar.tpar.gz"

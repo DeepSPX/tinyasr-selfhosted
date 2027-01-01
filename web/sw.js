@@ -1,7 +1,7 @@
 // Cross-origin isolation for a static host (GitHub Pages can't set headers): every response this page and its workers
 // get comes back with COOP / COEP, so SharedArrayBuffer and WebAssembly threads work (index.html registers it).
 // Also the PWA's service worker: a versioned cache-first layer keeps the page usable offline (install / reload-safe).
-const CACHE = "tinyasr-v1.1.0";
+const CACHE = "tinyasr-v1.2.0";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./favicon.ico",
   "./icons/favicon-48.ico", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", ev => ev.waitUntil(

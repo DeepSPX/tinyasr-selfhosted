@@ -28,6 +28,7 @@ $models = @(
     @{ f = "zh.tzf.gz";          min = 30000000 },
     @{ f = "en-ru-uk.tzf.gz";    min = 30000000 },
     @{ f = "fr-de.tzf.gz";       min = 30000000 },
+    @{ f = "ja.tzf.gz";          min = 30000000 },
     @{ f = "silero_vad.onnx.gz"; min = 1000000 },
     @{ f = "tinylid.bin.gz";     min = 3000000 },
     @{ f = "tinypar.tpar.gz";    min = 500000 }
